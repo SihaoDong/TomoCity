@@ -2,6 +2,8 @@
 
 A physics-guided agent for urban TomoSAR simulation and dataset generation.
 
+[Project website and interactive demo](https://sihaodong.github.io/TomoCity/)
+
 TomoCity turns a request for a 3D reconstruction into a radar acquisition plan. It checks scene coverage, simulates observations and reconstructs the scene. When the plan changes, it reuses intermediate results that remain valid.
 
 [![Figure 2. TomoCity plans a radar acquisition, simulates observations and reconstructs Hong Kong Stadium. Dashed arrows show which results can be reused.](assets/Fig2_EN.png)](assets/Fig2_EN.png)
