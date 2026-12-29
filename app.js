@@ -90,13 +90,12 @@ function locale(cn){
  if(modal.open)refresh();playLabel();label()
 }
 function menu(on){q('nav').classList.toggle('open',on);q('#hamburger').setAttribute('aria-expanded',on)}
-q('#language').onclick=q('#lang').onclick=()=>{
- locale(!zh);try{localStorage.setItem('tomocity.language',zh?'zh':'en')}catch{}
-};
+q('#language').onclick=q('#lang').onclick=()=>locale(!zh);
 q('#hamburger').onclick=()=>menu(!q('nav').classList.contains('open'));
 q('nav').onclick=()=>menu(false);addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
-let preferred;try{preferred=localStorage.getItem('tomocity.language')}catch{}
-locale(location.search.includes('zh')||(!location.search.includes('en')&&(preferred?preferred==='zh':navigator.language.startsWith('zh'))));pair(mode);
+const languageQuery=new URLSearchParams(location.search);
+locale(languageQuery.has('zh')||languageQuery.get('lang')==='zh');
+pair(mode);
 q('#dismiss').onclick=()=>q('#plate').close();
 q('#plate').onclick=e=>{if(e.target===q('#plate'))q('#plate').close()};
 
