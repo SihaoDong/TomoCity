@@ -102,36 +102,45 @@ q('#plate').onclick=e=>{if(e.target===q('#plate'))q('#plate').close()};
 
 q('#viewWorld').onclick=()=>{const i=q('.world img');q('#plate img').src=i.src;q('#plate img').alt=i.alt;q('#plate').showModal()};
 
-// Read layout coordinates before writing transforms. The same scroll position
-// gives the same opacity on the way down and on the way back up.
+// Replay on every entry, including jumps from the navigation and fast scrolling.
 const groups=all('.intro,.section h2,.section .lead,.switcher,.media,.world,#team > .wrap');
 let scrollFrame=0;
 function paintScroll(){
  scrollFrame=0;
  if(reduced.matches)return;
- const top=window.scrollY, bottom=top+innerHeight;
- const endGap=document.documentElement.scrollHeight-bottom;
- const band=Math.min(126,Math.max(64,innerHeight*.135));
- const positions=groups.map(el=>{
+ const top=scrollY,bottom=top+innerHeight;
+ const edges=groups.map(el=>{
   let y=0;
   for(let node=el;node;node=node.offsetParent)y+=node.offsetTop;
-  const above=y+el.offsetHeight-top;
-  const below=bottom-y+Math.max(0,band-endGap);
-  const t=Math.max(0,Math.min(1,Math.min(above,below)/band));
-  const opacity=t*t*(3-2*t);
-  return [opacity,(above<below?-14:14)*(1-opacity)]
+  return [y+el.offsetHeight-top,bottom-y]
  });
  groups.forEach((el,i)=>{
-  const [alpha,lift]=positions[i];
-  el.style.setProperty('--fade',alpha.toFixed(3));
-  el.style.setProperty('--lift',lift.toFixed(2)+'px')
+  const [above,below]=edges[i];
+  const distance=Math.min(above,below);
+  // Reset immediately off-screen. A small dead zone prevents flicker near the edge.
+  if(distance<=0){
+   el.classList.add('offscreen');
+   el.classList.remove('entered');
+   el.classList.toggle('fromTop',above<below);
+  }else if(distance>=Math.min(40,innerHeight*.06)){
+   el.classList.remove('offscreen');
+   el.classList.add('entered')
+  }else if(distance<12){
+   el.classList.remove('entered');
+   el.classList.toggle('fromTop',above<below)
+  }
  })
 }
 function onPageScroll(){
  if(!scrollFrame&&!reduced.matches)scrollFrame=requestAnimationFrame(paintScroll)
 }
 function applyMotion(){
- groups.forEach(el=>el.classList.toggle('reveal',!reduced.matches));
+ for(const el of groups){
+  el.classList.remove('entered','fromTop','offscreen');
+  el.classList.toggle('reveal',!reduced.matches)
+ }
+ // Commit the start state before the first frame, even on a warm cache.
+ if(!reduced.matches)void document.body.offsetHeight;
  onPageScroll()
 }
 applyMotion();
