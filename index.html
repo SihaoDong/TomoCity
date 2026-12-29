@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore urban radar tomography with TomoCity, an agent for physics-guided simulation, from individual buildings to city-scale point clouds.">
+<title>TomoCity · Urban TomoSAR</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol viewBox="0 0 24 24" id="globe"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+<symbol viewBox="0 0 24 24" id="cube"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+<symbol viewBox="0 0 24 24" id="expand"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M3 15v6h6"/></symbol>
+<symbol viewBox="0 0 24 24" id="rot"><path d="M7 8c-7 2-7 8 4 9 10 1 15-6 5-9M8 5l-3 3 4 3"/><path d="M12 3v18" stroke-dasharray="2 3"/></symbol>
+<symbol viewBox="0 0 24 24" id="reset"><path d="M3.5 10a8.7 8.7 0 1 1 1 7M3.5 4.5V10H9"/></symbol>
+<symbol viewBox="0 0 24 24" id="split"><path d="M12 2v20M9 6H3v12h6M15 6h6v12h-6"/></symbol>
+<symbol viewBox="0 0 24 24" id="menu"><path d="M3 8h18M3 16h18"/></symbol>
+</svg>
+<a href="#explore" class="skip" data-zh="跳至交互演示">Skip to demo</a><main>
+<div id="top">
+<header class="wrap">
+<div class="logos"><a href="https://sece.sysu.edu.cn/" class="sece"><img src="assets/college.png" alt="中山大学电子与通信工程学院 · Sun Yat-sen University"></a><a href="#team" class="sipl" title="Spatial Information Perception Laboratory"><span class="labLogo"><img src="assets/sipl.jpg" alt="SIPL 空间信息感知实验室"><svg viewBox="0 0 640 640" class="labType" aria-hidden="true"><path d="M365 414h260v49H365z" fill="white"/><g text-anchor="middle" fill="#142337" stroke="none" font-family="Times New Roman,serif" font-weight="600" font-size="20"><text x="490" y="433" textLength="209" lengthAdjust="spacingAndGlyphs">SPATIAL INFORMATION</text><text x="490" y="454" textLength="231" lengthAdjust="spacingAndGlyphs">PERCEPTION LABORATORY</text></g></svg></span></a></div>
+<nav id="nav"><a href="#explore" data-zh="场景对照">Compare</a><a href="#dataset" data-zh="数据集">Dataset</a><a href="#team" data-zh="实验室">Lab</a></nav>
+<button id="lang" aria-label="Language"><span lang="zh">中文</span><span lang="en">EN</span></button>
+<button id="hamburger" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg><use href="#menu"/></svg></button>
+</header></div>
+<section class="hero">
+<div class="intro">
+<h1>TomoCity</h1>
+<p class="subtitle" data-zh="面向城区 TomoSAR 仿真与&lt;br class=mobileBreak&gt;数据集生成的物理引导智能体">A physics-guided agent for urban TomoSAR simulation and dataset generation</p>
+<div class="actions"><button class="cta" id="launch"><span data-zh="交互演示">Try the demo</span><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+<a id="github" href="https://github.com/SihaoDong/TomoCity" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.82-.26.82-.58v-2.24c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.31 3.48 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.34-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.31-.54-1.53.11-3.18 0 0 1.01-.32 3.3 1.23a11.7 11.7 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.6-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.31c0 .32.21.69.82.58A12 12 0 0 0 12 .5Z"/></svg>GitHub</a></div>
+</div>
+<figure class="cityModel"><button id="openModel"><img fetchpriority="high" src="assets/taipo.webp" alt="Tai Po, Hong Kong"><video id="flight" muted playsinline loop preload="none" aria-hidden="true"></video></button>
+<figcaption><button id="playFlight" aria-label="Pause flight"><svg viewBox="0 0 24 24"><path id="playIcon" d="M9 6v12M15 6v12"/></svg></button><button id="modelLink"><svg><use href="#cube"/></svg><span data-zh="中国香港大埔 · 三维模型">Tai Po, Hong Kong · 3D model</span> ↗</button></figcaption></figure>
+</section>
+<dialog id="space" aria-label="TomoCity Demo">
+<div class="demoHead">
+ <button id="returnHome" autofocus><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span data-zh="返回主页">Back to home</span></button>
+ <div class="tabs" role="group">
+  <button data-tab="cloud"><svg viewBox="0 0 24 24"><use href="#cube"/></svg><span data-zh="三维点云">Point cloud</span></button>
+  <button data-tab="images"><svg viewBox="0 0 24 24"><use href="#split"/></svg><span data-zh="影像对照">Compare images</span></button>
+ </div>
+ <div class="demoMeta"><span class="place"><svg viewBox="0 0 24 24"><path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-zh="香港大埔">Tai Po, Hong Kong</span></span><button id="language"></button></div>
+</div>
+<div id="viewer">
+ <canvas id="city" tabindex="0"></canvas>
+ <div id="flat" hidden>
+  <div id="aerialPair" style="--pos:50%">
+   <img src="assets/taipo-radar.png" draggable="false" alt="" loading="lazy">
+   <div id="opticalHalf"><img src="assets/taipo-optical.png" draggable="false" alt="" loading="lazy"></div>
+   <div class="tags"><span data-zh="光学影像">Optical image</span><span data-zh="雷达影像">Radar image</span></div>
+   <div class="divider"><b><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></b></div>
+   <input id="aerialCut" type="range" min="0" max="100" value="50">
+  </div>
+ </div>
+ <div id="loading" role="status"></div>
+ <div id="tools">
+  <button id="settings" aria-controls="layers" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></button>
+  <button id="rotate" hidden><svg viewBox="0 0 24 24"><path d="M20 4v6h-6M20 10a8.2 8.2 0 1 0-.6 5"/></svg></button>
+  <button id="plus"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+  <button id="minus"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+  <button id="homepose"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="3"/></svg></button>
+ </div>
+ <div id="layers" hidden>
+  <div class="layerChoice"><button data-layer="points" data-zh="点云">Points</button><button data-layer="white" data-zh="模型">Model</button><button data-layer="both" data-zh="叠加">Overlay</button></div>
+  <button id="skin"><span data-zh="模型纹理">Texture</span><i></i></button>
+  <div id="size"><div><label for="dot" data-zh="点大小">Point size</label><output id="px" for="dot"></output><button id="auto" data-zh="自动">Auto</button></div><input type="range" id="dot" min="0.1" max="2" step="0.1" value="1"></div>
+ </div>
+</div>
+</dialog>
+<section class="wrap section" id="explore">
+<h2 data-zh="TomoCity 演示">TomoCity Demo</h2>
+<p class="lead" id="material">Tokyo, Japan · Optical and simulated SAR imagery</p>
+<div class="switcher" role="group" aria-label="Compare">
+<button data-mode="radar" aria-pressed="true" data-zh="影像">Images</button>
+<button data-mode="cloud" aria-pressed="false" data-zh="点云">Point clouds</button>
+</div>
+<div class="media" data-mode="radar">
+<div id="compare" data-mode="radar">
+<div id="pair" aria-live="polite"><img id="back" alt=""><img id="front" alt=""></div>
+<span class="distance">500 m</span><div class="tags"><span id="before"></span><span id="after"></span></div>
+<div class="divider"><b><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></b></div>
+<input id="cut" type="range" min="0" max="100" value="50" aria-label="Comparison divider">
+</div>
+<div class="figcap"><span id="cap" aria-live="polite"></span><button id="extent" aria-pressed="false"><svg><use href="#expand"/></svg><span data-zh="全图">Full view</span></button><button id="mid" aria-label="Reset divider"><svg><use href="#reset"/></svg><span data-zh="居中">Center</span></button></div>
+</div>
+</section>
+<dialog id="plate"><button id="dismiss" aria-label="Close">×</button><img alt=""></dialog>
+<section class="wrap section" id="dataset">
+<h2>TomoCity-3D</h2>
+<p class="lead" data-zh="城市建筑数据覆盖全球六大洲。">The building data cover cities across six continents.</p>
+<figure class="world"><button id="viewWorld"><img src="assets/global.webp" loading="lazy" alt="Global distribution of estimated building volume across 480 m equal-area grid cells"></button><figcaption><div><strong data-zh="全球建筑体积分布">Global building volume</strong><span data-zh="单格 480 m × 480 m">480 m × 480 m cells</span></div><div class="scale"><span data-zh="体积（千立方米）">Volume (10³ m³)</span><div><b>&lt;10</b><b>10–50</b><b>50–100</b><b>100–250</b><b>250–500</b><b>≥500</b></div></div></figcaption></figure>
+
+</section>
+<footer id="team"><div class="wrap">
+<div><span class="labLogo"><img src="assets/sipl.jpg" alt="SIPL" loading="lazy"><svg viewBox="0 0 640 640" class="labType" aria-hidden="true"><path d="M365 414h260v49H365z" fill="white"/><g text-anchor="middle" fill="#142337" stroke="none" font-family="Times New Roman,serif" font-weight="600" font-size="20"><text x="490" y="433" textLength="209" lengthAdjust="spacingAndGlyphs">SPATIAL INFORMATION</text><text x="490" y="454" textLength="231" lengthAdjust="spacingAndGlyphs">PERCEPTION LABORATORY</text></g></svg></span><h3 data-zh="空间信息感知实验室">Spatial Information Perception Laboratory</h3>
+<span data-zh="中山大学电子与通信工程学院，深圳">School of Electronics and Communication Engineering<br>Sun Yat-sen University, Shenzhen</span></div>
+<div class="contact"><a href="https://sece.sysu.edu.cn/" target="_blank" rel="noopener" data-zh="联系我们 ↗">Contact us ↗</a><a href="https://github.com/SihaoDong/TomoCity" rel="noopener" target="_blank">GitHub ↗</a></div>
+</div>
+<div class="wrap credits"><span>© TomoCity · SIPL</span>
+<details id="notices"><summary data-zh="数据来源与许可">Data credits and licenses</summary>
+<div lang="zh-CN">
+<p>香港大埔的飞行画面、三维场景和光学底图由香港特别行政区政府地政总署 <a href="https://3d.map.gov.hk/mapviewer/app/download-api/">Open3Dhk</a> 的建筑、地形和纹理数据渲染。原始数据权利归香港特别行政区政府及相关权利人所有。</p>
+<p>东京航片由日本国土地理院提供，本站对<a href="https://maps.gsi.go.jp/development/ichiran.html#seamlessphoto">地理院地图航片</a>进行了拼接与重投影。三维场景使用日本国土交通省 <a href="https://www.mlit.go.jp/plateau/">Project PLATEAU</a> 数据。雷达影像及点云为 TomoCity 仿真和重建结果。</p>
+<p>全球图按网格汇总建筑体积。建筑轮廓与高度数据见 Zhu 等（2025），相关数据分别适用 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 和 <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a>。包含 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap 贡献者</a>的数据。</p>
+</div>
+<div lang="en">
+<p>Tai Po scenes, the flyover and the optical basemap were rendered from building, terrain and texture data from <a href="https://3d.map.gov.hk/mapviewer/app/download-api/">Open3Dhk</a>, Lands Department, Hong Kong SAR Government. The Government and the respective rights holders retain all rights in the source data.</p>
+<p>Tokyo aerial imagery was mosaicked and reprojected from <a href="https://maps.gsi.go.jp/development/ichiran.html#seamlessphoto">GSI Japan tiles</a>. The 3D scene uses MLIT <a href="https://www.mlit.go.jp/plateau/">Project PLATEAU</a> data. TomoCity produced the simulated radar images and point clouds.</p>
+<p>The global map aggregates building volumes by grid cell. Footprints and heights are described in Zhu et al. (2025). Source components are licensed separately under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> and <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a> and include data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
+</div>
+<p>Three.js · MIT &nbsp; / &nbsp; Geist, Noto Sans SC · SIL OFL 1.1</p>
+</details></div></footer>
+</main>
+<script src="three.min.js"></script><script src="view.js"></script>
+<script src="app.js"></script>
+</body></html>
